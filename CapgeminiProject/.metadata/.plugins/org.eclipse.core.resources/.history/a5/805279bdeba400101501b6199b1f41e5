@@ -1,0 +1,70 @@
+package com.matrimony.MatrimonyProject.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.matrimony.MatrimonyProject.model.AdminLogin;
+
+
+
+import jakarta.validation.Valid;
+
+
+@RestController
+@RequestMapping("/api/")
+public class AdminLoginController {
+
+	@Autowired
+	private AdminLoginService ts;
+	@GetMapping("/adminlogin")
+	public List<AdminLogin> getallemps()
+	{
+		List<AdminLogin> ls=ts.getAll();
+		return ls;
+	}
+	@PostMapping("/adminlogin")
+    public ResponseEntity<AdminLogin> addemp(@Valid @RequestBody AdminLogin e) {
+        AdminLogin em = ts.insert(e);
+        return new ResponseEntity<AdminLogin>(em, HttpStatus.CREATED);
+    }
+	@DeleteMapping("/adminlogin/{id}")
+    public ResponseEntity<Void> del(@PathVariable("id") int id) {
+        ts.delete(id);
+        return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
+    }
+	@PutMapping("/adminlogin/{id}")
+    public ResponseEntity<AdminLogin> update(@PathVariable("id") int id, @Valid @RequestBody Register emp) {
+        AdminLogin em = ts.update(id, emp);
+        return new ResponseEntity<AdminLogin>(em, HttpStatus.OK);
+    }
+	@GetMapping("/adminlogin/{id}")
+    public ResponseEntity<AdminLogin> search(@PathVariable("id") int id) {
+        AdminLogin em = ts.search(id);
+        return new ResponseEntity<AdminLogin>(em, HttpStatus.OK);
+    }
+	@GetMapping("/adminlogin/{emailid}/{password}")
+    public ResponseEntity<List<AdminLogin>> login(@PathVariable("id") String emailid,String password) {
+        List<AdminLogin> em = ts.login(emailid, password);
+        return new ResponseEntity<List<AdminLogin>>(em, HttpStatus.OK);
+    }
+	@GetMapping("/adminloginem/{emailid}")
+	 public ResponseEntity<AdminLogin> searchbyemail(@PathVariable("id") String emailid) {
+		 AdminLogin em = ts.searchbyemail(emailid);
+        return new ResponseEntity<AdminLogin>(em, HttpStatus.OK);
+    }
+}
+	
+
+
+	

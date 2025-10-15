@@ -1,0 +1,53 @@
+package com.matrimony.MatrimonyProject.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import com.matrimony.MatrimonyProject.exception.ResourceNotFoundException;
+import com.matrimony.MatrimonyProject.model.AdminLogin;
+
+@Service
+public class AdminLoginServiceImpl implements AdminLoginService {
+
+    @Autowired
+    @Qualifier("adminRepo")
+    private AdminLoginRepository adminRepo;
+
+    @Override
+    public AdminLogin insert(AdminLogin r) {
+        return adminRepo.save(r);
+    }
+
+    @Override
+    public void delete(int id) {
+        AdminLogin r = adminRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+        adminRepo.deleteById(id);
+    }
+
+    @Override
+    public AdminLogin update(int id, AdminLogin r) {
+        AdminLogin rold = adminRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+        rold.setEmailid(r.getEmailid());
+        rold.setPassword(r.getPassword());
+        return adminRepo.save(rold);
+        }
+
+    @Override
+    public AdminLogin search(int id) {
+        return adminRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+    }
+
+    @Override
+    public List<AdminLogin> getAll() {
+        return adminRepo.findAll();
+    }
+
+  }	
+
+
+

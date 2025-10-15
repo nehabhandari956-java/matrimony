@@ -1,0 +1,125 @@
+package com.matrimony.MatrimonyProject.model;
+
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
+@Entity
+
+public class Profile {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private int pid;
+	// Inside Profile.java
+
+	// ... (other setters/getters) ...
+
+	public void setEmailid(String emailid) {
+	    // If the input is empty or just whitespace, convert it to null.
+	    // This will force the DB to decide based on its NOT NULL constraint.
+	    this.emailid = (emailid != null && emailid.trim().isEmpty()) ? null : emailid;
+	}
+
+	public void setState(String state) {
+	    this.state = (state != null && state.trim().isEmpty()) ? null : state;
+	}
+
+	// *** APPLY THIS NULL CHECK TO EVERY FIELD WITH @NotBlank: ***
+	public void setIncome(String income) {
+	    this.income = (income != null && income.trim().isEmpty()) ? null : income;
+	}
+
+	public void setBirthdate(String birthdate) {
+	    this.birthdate = (birthdate != null && birthdate.trim().isEmpty()) ? null : birthdate;
+	}
+
+	public void setMaritalstatus(String maritalstatus) {
+	    this.maritalstatus = (maritalstatus != null && maritalstatus.trim().isEmpty()) ? null : maritalstatus;
+	}
+
+	public void setEducation(String education) {
+	    this.education = (education != null && education.trim().isEmpty()) ? null : education;
+	}
+
+	public void setJobstatus(String jobstatus) {
+	    this.jobstatus = (jobstatus != null && jobstatus.trim().isEmpty()) ? null : jobstatus;
+	}
+
+	public void setHeight(String height) {
+	    this.height = (height != null && height.trim().isEmpty()) ? null : height;
+	}
+
+	public void setReligion(String religion) {
+	    this.religion = (religion != null && religion.trim().isEmpty()) ? null : religion;
+	}
+	
+	public int getPid() {
+		return pid;
+	}
+	public void setPid(int pid) {
+		this.pid = pid;
+	}
+	public String getEmailid() {
+		return emailid;
+	}
+	public void setEmailid(String emailid) {
+		this.emailid = emailid;
+	}
+	public String getState() {
+		return state;
+	}
+	public void setState(String state) {
+		this.state = state;
+	}
+	public String getIncome() {
+		return income;
+	}
+	public void setIncome(String income) {
+		this.income = income;
+	}
+	public String getBirthdate() {
+		return birthdate;
+	}
+	public void setBirthdate(String birthdate) {
+		this.birthdate = birthdate;
+	}
+	public String getMaritalstatus() {
+		return maritalstatus;
+	}
+	public void setMaritalstatus(String maritalstatus) {
+		this.maritalstatus = maritalstatus;
+	}
+	public String getEducation() {
+		return education;
+	}
+	public void setEducation(String education) {
+		this.education = education;
+	}
+	public String getJobstatus() {
+		return jobstatus;
+	}
+	public void setJobstatus(String jobstatus) {
+		this.jobstatus = jobstatus;
+	}
+	public String getHeight() {
+		return height;
+	}
+	public void setHeight(String height) {
+		this.height = height;
+	}
+	public String getReligion() {
+		return religion;
+	}
+	public void setReligion(String religion) {
+		this.religion = religion;
+	}
+	
+	
+	
+	
+}

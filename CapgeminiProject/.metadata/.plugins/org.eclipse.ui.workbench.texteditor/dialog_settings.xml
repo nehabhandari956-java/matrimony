@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
+		<item key="selection" value="Profile"/>
+		<item key="wrap" value="true"/>
+		<item key="casesensitive" value="false"/>
+		<item key="wholeword" value="false"/>
+		<item key="incremental" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<list key="findhistory">
+			<item value="Register"/>
+			<item value="&lt;Register&gt;"/>
+			<item value="/register"/>
+			<item value="Reguster"/>
+			<item value="/Register"/>
+			<item value="regRepo"/>
+		</list>
+		<list key="replacehistory">
+			<item value="Profile"/>
+			<item value="&lt;Profile&gt;"/>
+			<item value="/profile"/>
+			<item value="AdminLogin"/>
+			<item value="&lt;AdminLogin&gt;"/>
+			<item value="/adminlogin"/>
+			<item value="/AdminLogin"/>
+			<item value="Prorepo"/>
+			<item value="prRepo"/>
+			<item value="adminRepo"/>
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="716"/>
+		<item key="DIALOG_Y_ORIGIN" value="180"/>
+		<item key="DIALOG_WIDTH" value="511"/>
+		<item key="DIALOG_HEIGHT" value="523"/>
+		<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-18|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+	</section>
+</section>

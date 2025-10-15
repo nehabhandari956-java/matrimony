@@ -1,0 +1,5 @@
+package com.matrimony.MatrimonyProject.repository;
+
+public interface ProfileRepository {
+
+}

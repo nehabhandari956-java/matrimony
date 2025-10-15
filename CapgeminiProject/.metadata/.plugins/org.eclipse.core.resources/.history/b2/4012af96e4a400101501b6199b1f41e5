@@ -1,0 +1,71 @@
+package com.matrimony.MatrimonyProject.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import com.matrimony.MatrimonyProject.exception.ResourceNotFoundException;
+import com.matrimony.MatrimonyProject.model.Profile;
+import com.matrimony.MatrimonyProject.repository.ProfileRepository;
+
+
+@Service
+public class ProfileServiceImpl implements ProfileService {
+
+    @Autowired
+    @Qualifier("Prorepo")
+    private ProfileRepository Prorepo;
+
+    @Override
+    public Profile insert(Profile r) {
+        return Prorepo.save(r);
+    }
+
+    @Override
+    public void delete(int id) {
+        Profile r = Prorepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+        Prorepo.deleteById(id);
+    }
+
+    @Override
+    public Profile update(int id, Profile r) {
+        Profile rold = Prorepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+        rold.setEmailid(r.getEmailid());
+        rold.setState(r.getState());
+        rold.setIncome(r.getIncome());
+        rold.setBirthdate(r.getBirthdate());
+        rold.setEducation(r.getEducation());
+        rold.setJobStatus(r.getJobStatus());
+        rold.setHeight(r.getHeight());
+        rold.setReligion(r.getReligion());
+        return Prorepo.save(rold);
+    }
+
+    @Override
+    public Profile search(int id) {
+        return Prorepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+    }
+
+    @Override
+    public List<Profile> getAll() {
+        return Prorepo.findAll();
+    }
+
+    @Override
+    public List<Profile> login(String emailid, String password) {
+        return Prorepo.findAllByEmailidAndPassword(emailid, password);
+    }
+
+    @Override
+    public Profile searchbyemail(String emailid) {
+        return Prorepo.findByEmailid(emailid);
+                
+    }
+
+}
+}
+

@@ -1,0 +1,74 @@
+package com.matrimony.MatrimonyProject.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam; // Added for search by email
+
+import com.matrimony.MatrimonyProject.model.Profile;
+import com.matrimony.MatrimonyProject.service.ProfileService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@CrossOrigin(origins="http://localhost:4200")
+@RequestMapping("/api/")
+
+public class ProfileController {
+    @Autowired
+    private ProfileService es;
+
+    // GET all profiles
+    @GetMapping("/profile")
+    public List<Profile> getallemps() {
+        List<Profile> ls = es.getAll();
+        return ls;
+    }
+
+    // POST/INSERT new profile (This is the method causing the 500)
+    @PostMapping("/profile")
+    public ResponseEntity<Profile> addemp(@Valid @RequestBody Profile e) {
+        Profile em = es.insert(e);
+        return new ResponseEntity<Profile>(em, HttpStatus.CREATED);
+    }
+
+    // DELETE profile by ID
+    @DeleteMapping("/profile/{id}")
+    public ResponseEntity<Void> del(@PathVariable("id") int id) {
+        es.delete(id);
+        return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
+    }
+
+    // PUT/UPDATE profile by ID
+    @PutMapping("/profile/{id}")
+    public ResponseEntity<Profile> update(@PathVariable("id") int id, @Valid @RequestBody Profile emp) {
+        Profile em = es.update(id, emp);
+        return new ResponseEntity<Profile>(em, HttpStatus.OK);
+    }
+
+    // GET profile by ID (Using PathVariable)
+    @GetMapping("/profile/{id}")
+    public ResponseEntity<Profile> search(@PathVariable("id") int id) {
+        Profile em = es.search(id);
+        return new ResponseEntity<Profile>(em, HttpStatus.OK);
+    }
+
+    // GET profile by Email ID (FIXED: Using RequestParam to remove ambiguity)
+    // Access via: /api/profile/search/email?emailid=test@example.com
+    @GetMapping("/profile/search/email")
+    public ResponseEntity<Profile> searchbyemailid(@RequestParam("emailid") String emailid) {
+        Profile em = es.searchbyemailid(emailid);
+        return new ResponseEntity<Profile>(em, HttpStatus.OK);
+    }
+}

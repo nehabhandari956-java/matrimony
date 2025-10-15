@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.matrimony.MatrimonyProject.repository.AdminLoginRepository"/>
+    <fullyQualifiedTypeName name="com.matrimony.MatrimonyProject.repository.RegisterRepository"/>
+    <fullyQualifiedTypeName name="com.matrimony.MatrimonyProject.exception.ResourceNotFoundException"/>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.RestController"/>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.RequestMapping"/>
+    <fullyQualifiedTypeName name="org.springframework.beans.factory.annotation.Autowired"/>
+    <fullyQualifiedTypeName name="com.matrimony.MatrimonyProject.service.RegisterService"/>
+    <fullyQualifiedTypeName name="java.util.List"/>
+    <fullyQualifiedTypeName name="com.matrimony.MatrimonyProject.model.AdminLogin"/>
+    <fullyQualifiedTypeName name="com.matrimony.MatrimonyProject.service.AdminLoginService"/>
+    <fullyQualifiedTypeName name="org.springframework.web.bind.annotation.CrossOrigin"/>
+</qualifiedTypeNameHistroy>

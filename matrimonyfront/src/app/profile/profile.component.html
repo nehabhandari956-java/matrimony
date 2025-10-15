@@ -1,0 +1,75 @@
+<div class="container mt-5">
+    <h2 class="text-center display-5">Complete Your Matrimony Profile</h2>
+    <hr>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form (ngSubmit)="submitData()">
+
+                <div class="mb-3">
+                    <label for="emailId" class="form-label">Email ID</label>
+                    <input type="email" class="form-control" id="emailId" name="emailId"
+                           [(ngModel)]="profile.emailid" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="state" class="form-label">State</label>
+                    <input type="text" class="form-control" id="state" name="state"
+                           [(ngModel)]="profile.state" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="income" class="form-label">Annual Income</label>
+                    <input type="text" class="form-control" id="income" name="income"
+                           [(ngModel)]="profile.income" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="birthdate" class="form-label">Date of Birth (DD/MM/YYYY)</label>
+                    <input type="text" class="form-control" id="birthdate" name="birthdate"
+                           placeholder="e.g., 01/01/1995"
+                           [(ngModel)]="profile.birthdate" required pattern="\d{2}/\d{2}/\d{4}">
+                </div>
+
+                <div class="mb-3">
+                    <label for="maritalstatus" class="form-label">Marital Status</label>
+                    <select class="form-select" id="maritalstatus" name="maritalstatus"
+                            [(ngModel)]="profile.maritalstatus" required>
+                        <option value="" disabled>Select Status</option>
+                        <option value="Single">Single / Never Married</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Widowed">Widowed</option>
+                        <option value="Awaiting Divorce">Awaiting Divorce</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="education" class="form-label">Highest Education</label>
+                    <input type="text" class="form-control" id="education" name="education"
+                           [(ngModel)]="profile.education" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="jobstatus" class="form-label">Job Status / Occupation</label>
+                    <input type="text" class="form-control" id="jobstatus" name="jobstatus"
+                           [(ngModel)]="profile.jobstatus" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="height" class="form-label">Height (e.g., 5'6" or 170 cm)</label>
+                    <input type="text" class="form-control" id="height" name="height"
+                           [(ngModel)]="profile.height" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="religion" class="form-label">Religion</label>
+                    <input type="text" class="form-control" id="religion" name="religion"
+                           [(ngModel)]="profile.religion" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mt-4">Save Profile Details</button>
+
+            </form>
+        </div>
+    </div>
+</div>

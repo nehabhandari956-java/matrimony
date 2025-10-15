@@ -1,0 +1,20 @@
+package com.matrimony.MatrimonyProject.repository;
+
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.matrimony.MatrimonyProject.model.AdminLogin;
+
+@Repository
+@Qualifier("adminRepo")
+
+public interface AdminLoginRepository extends JpaRepository<AdminLogin, Integer> {
+	
+	AdminLogin findByEmailid(String emailid);
+	List<AdminLogin> findAllByEmailAndPassword(String emailid, String password);
+	
+}

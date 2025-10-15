@@ -1,0 +1,70 @@
+package com.matrimony.MatrimonyProject.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import com.matrimony.MatrimonyProject.exception.ResourceNotFoundException;
+import com.matrimony.MatrimonyProject.model.Profile;
+import com.matrimony.MatrimonyProject.model.Register;
+import com.matrimony.MatrimonyProject.repository.RegisterRepository;
+
+public class ProfileServiceImpl implements ProfileService{
+
+@Service
+public class RegisterServiceImpl implements RegisterService {
+
+    @Autowired
+    @Qualifier("regRepo")
+    private RegisterRepository regRepo;
+
+    @Override
+    public Register insert(Register r) {
+        return regRepo.save(r);
+    }
+
+    @Override
+    public void delete(int id) {
+        Register r = regRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+        regRepo.deleteById(id);
+    }
+
+    @Override
+    public Register update(int id, Register r) {
+        Register rold = regRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+        rold.setAddress(r.getAddress());
+        rold.setCity(r.getCity());
+        rold.setGender(r.getGender());
+        rold.setMobile(r.getMobile());
+        rold.setName(r.getName());
+        rold.setPassword(r.getPassword());
+        rold.setEmailid(r.getEmailid());  
+        return regRepo.save(rold);
+    }
+
+    @Override
+    public Register search(int id) {
+        return regRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Not found: " + id));
+    }
+
+    @Override
+    public List<Register> getAll() {
+        return regRepo.findAll();
+    }
+
+    @Override
+    public List<Register> login(String emailid, String password) {
+        return regRepo.findAllByEmailidAndPassword(emailid, password);
+    }
+
+    @Override
+    public Register searchbyemail(String emailid) {
+        return regRepo.findByEmailid(emailid);
+                
+    }
+}

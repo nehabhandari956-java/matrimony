@@ -1,0 +1,18 @@
+package com.matrimony.MatrimonyProject.service;
+
+
+import java.util.List;
+
+import com.matrimony.MatrimonyProject.model.AdminLogin;
+
+
+
+public interface AdminLoginService {
+	AdminLogin insert(AdminLogin r);
+	void delete (int id);
+	AdminLogin update(int id,AdminLogin r);
+	AdminLogin search(int id);
+	List<AdminLogin> getAll();
+	List<AdminLogin> login(String emailid,String password);
+	AdminLogin searchbyemail(String emailid);
+}

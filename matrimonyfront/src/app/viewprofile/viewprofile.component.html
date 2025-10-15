@@ -1,0 +1,31 @@
+<h1 align="center"> View Profile</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <td>Profile Id</td>
+      <th>Emailid</th>
+      <th>State</th>
+      <th>Income</th>
+      <th>Birthdate</th>
+      <th>maritalstatus</th>
+      <th>Education</th>
+      <th>Jobstatus</th>
+      <th>Height</th>
+      <th>Religion</th>
+    </tr>
+  </thead>
+  <tbody>
+   <tr *ngFor="let r of rarr">
+    <td>{{r.pid}}</td>
+      <td>{{r.emailid}}</td>
+      <td>{{r.state}}</td>
+      <td>{{r.income}}</td>
+      <td>{{r.birthdate}}</td>
+      <td>{{r.maritalstatus}}</td>
+      <td>{{r.education}}</td>
+      <td>{{r.jobstatus}}</td>
+      <td>{{r.height}}</td>
+      <td>{{r.religion}}</td>
+   </tr>
+   
+  </tbody>

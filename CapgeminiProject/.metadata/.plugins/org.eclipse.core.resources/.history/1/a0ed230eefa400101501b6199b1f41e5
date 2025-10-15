@@ -1,0 +1,20 @@
+package com.matrimony.MatrimonyProject.repository;
+
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.matrimony.MatrimonyProject.model.Profile;
+
+@Repository
+@Qualifier("Prorepo")
+
+public interface ProfileRepository extends JpaRepository<Profile,Integer>{
+	
+	Profile findByEmailid(String emailid);
+	List<Profile> findByEmailidAndPassword(String emailid, String password);
+	
+}

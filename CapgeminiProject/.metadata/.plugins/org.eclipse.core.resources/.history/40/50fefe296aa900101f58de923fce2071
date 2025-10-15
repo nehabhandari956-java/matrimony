@@ -1,0 +1,42 @@
+// Inside Profile.java
+
+// ... (other setters/getters) ...
+
+public void setEmailid(String emailid) {
+    // If the input is empty or just whitespace, convert it to null.
+    // This will force the DB to decide based on its NOT NULL constraint.
+    this.emailid = (emailid != null && emailid.trim().isEmpty()) ? null : emailid;
+}
+
+public void setState(String state) {
+    this.state = (state != null && state.trim().isEmpty()) ? null : state;
+}
+
+// *** APPLY THIS NULL CHECK TO EVERY FIELD WITH @NotBlank: ***
+public void setIncome(String income) {
+    this.income = (income != null && income.trim().isEmpty()) ? null : income;
+}
+
+public void setBirthdate(String birthdate) {
+    this.birthdate = (birthdate != null && birthdate.trim().isEmpty()) ? null : birthdate;
+}
+
+public void setMaritalstatus(String maritalstatus) {
+    this.maritalstatus = (maritalstatus != null && maritalstatus.trim().isEmpty()) ? null : maritalstatus;
+}
+
+public void setEducation(String education) {
+    this.education = (education != null && education.trim().isEmpty()) ? null : education;
+}
+
+public void setJobstatus(String jobstatus) {
+    this.jobstatus = (jobstatus != null && jobstatus.trim().isEmpty()) ? null : jobstatus;
+}
+
+public void setHeight(String height) {
+    this.height = (height != null && height.trim().isEmpty()) ? null : height;
+}
+
+public void setReligion(String religion) {
+    this.religion = (religion != null && religion.trim().isEmpty()) ? null : religion;
+}

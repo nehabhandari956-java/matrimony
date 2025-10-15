@@ -1,0 +1,50 @@
+<h1 class="text-center display-5">Register here</h1>
+<div class="row justify-content-center">
+  <div class="col-sm-6">
+    <form (ngSubmit)="submitdata()">
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" name="nm" class="form-control" id="nm" [(ngModel)]="reg.name">
+      </div>
+
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <input type="text" name="address" class="form-control" id="address" [(ngModel)]="reg.address">
+      </div>
+
+      <div class="mb-3">
+        <label for="city" class="form-label">City</label>
+        <input type="text" name="city" class="form-control" id="city" [(ngModel)]="reg.city">
+      </div>
+
+      <div class="mb-3">
+        <label for="gender" class="form-label">Gender</label>
+        <div class="form-check form-check-inline">
+        <input [(ngModel)]="reg.gender" type="radio" name="gender" id="inlineRadio1" value="Male">
+        <label class="form-check-label" for="inlineRadio1">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+        <input [(ngModel)] ="reg.gender" type="radio" name="gender" id="inlineRadio2" value="Female">
+        <label class="form-check-label" for="inlineRadio2">Female</label>
+        </div>
+      </div>
+
+
+      <div class="mb-3">
+        <label for="mobile" class="form-label">Mobile</label>
+        <input type="tel" class="form-control" id="mobile" name="mobile"[(ngModel)]="reg.mobile">
+      </div>
+
+      <div class="mb-3">
+        <label for="exampleInputEmail" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="exampleInputEmail" name="em" [(ngModel)]="reg.emailid">
+      </div>
+
+      <div class="mb-3">
+        <label for="exampleInputPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="exampleInputPassword" name="password" [(ngModel)]="reg.password">
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+</div> 

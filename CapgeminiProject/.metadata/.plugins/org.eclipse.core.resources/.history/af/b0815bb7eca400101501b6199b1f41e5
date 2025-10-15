@@ -1,0 +1,19 @@
+package com.matrimony.MatrimonyProject.service;
+
+
+
+import java.util.List;
+
+import com.matrimony.MatrimonyProject.model.Profile;
+
+public interface ProfileService {
+	Profile insert(Profile r);
+	void delete (int id);
+	Profile update(int id,Profile r);
+	Profile search(int id);
+	List<Profile> getAll();
+	List<Profile> login(String emailid,String password);
+	Profile searchbyemailid(String emailid);
+	
+
+}
